@@ -34,6 +34,9 @@ const UserSchema = new mongoose.Schema({
 const User = mongoose.model("User", UserSchema);
 
 // // TODO: Implement API endpoints
+app.get("/", (req, res) => {
+    res.send("Server is running")
+})
 app.get("/api/users", async (req, res) => {
     try {
         // Lấy query params
