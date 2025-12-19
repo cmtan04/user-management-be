@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require("express");
 const mongoose = require("mongoose");
 const cors = require("cors");
@@ -7,7 +8,7 @@ app.use(cors());
 app.use(express.json());
 // Kết nối MongoDB với username là MSSV, password là MSSV, dbname là it4409
 mongoose
-    .connect("mongodb+srv://20225227:20225227@cluster.d0sxtmw.mongodb.net/it4409")
+    .connect(process.env.MONGO_URI)
     .then(() => console.log("Connected to MongoDB"))
     .catch((err) => console.error("MongoDB Error:", err));
 // TODO: Tạo Schema
@@ -191,6 +192,7 @@ app.delete("/api/users/:id", async (req, res) => {
     }
 });
 // Start server
-app.listen(3001, () => {
-    console.log("Server running on http://localhost:3001");
+const port = process.env.PORT || 6969
+app.listen(port, () => {
+    console.log("Server running on http://localhost:" + port);
 });
